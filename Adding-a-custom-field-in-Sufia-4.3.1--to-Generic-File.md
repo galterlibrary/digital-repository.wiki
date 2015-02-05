@@ -15,7 +15,7 @@ We inherit from `GenericFileRdfDatastream` so we retain access to all other prop
 
 If you now run `DublinCoreDatastream.new.abstract` in your rails console it should return an empty array.
 
-Now we need to tell `GenericFile` to use the new datastream. Add the following lines somewhere at the top:
+Now we need to tell `GenericFile` to use the new datastream. Add the following lines somewhere at the top of `app/models/generic_file.rb`:
 ```ruby
 has_metadata 'descMetadata', type: DublinCoreDatastream
 has_attributes :abstract, datastream: 'descMetadata', multiple: true
@@ -43,7 +43,7 @@ end
 Finally we need to make the new field usable in Sufia. First copyt `config/locales/sufia.en.yml` from the Sufia gem to `config/locales` in your app director. In `en: sufia: field_label:` add `abstract:         "Abstract"`. Optionally you can add help and accessibility information.
 
 Sufia knows what fields to display by looking for files in `app/views/records/show_fields` directory. Additionally, the templates need to be named based on attribute you're adding. In this case we create a file called `_abstract.html.erb` that contains:
-```
+```rhtml
 <% Array(record.abstract).each do |abst| %>
   <span itemprop="abstract">
   <%= iconify_auto_link(abst) %>
@@ -51,3 +51,21 @@ Sufia knows what fields to display by looking for files in `app/views/records/sh
   <br />
 <% end %>
 ```
+
+You also need to edit `app/models/generic_file.rb`:
+```ruby
+def terms_for_display
+  super + [:abstract]
+end
+```
+This will append `:abstract` to other default fields. It is also where you can control the order in which the fields are displayed.
+
+Now if you go to any view or edit a record, the abstract field should show up.  If you try to save a value in the abstract field however, it won't work. This is due to mass-assignment of attributes protection in sufia and you have to edit `app/models/generic_file.rb` again:
+```
+  attr_accessible :resource_type, :title, :creator, :contributor, :description,
+    :tag, :rights, :publisher, :date_created, :subject, :language, :identifier,
+    :based_near, :related_url, :abstract
+```
+We need to list all attributes we want to be able to mass-assign, including the default once that come with Sufia.
+
+Enjoy.
