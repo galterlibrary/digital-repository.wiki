@@ -52,7 +52,7 @@ Sufia knows what fields to display by looking for files in `app/views/records/sh
 <% end %>
 ```
 
-You also need to edit `app/models/generic_file.rb`:
+You also need to edit `app/models/generic_file.rb` to tell sufia to look for that template:
 ```ruby
 def terms_for_display
   super + [:abstract]
