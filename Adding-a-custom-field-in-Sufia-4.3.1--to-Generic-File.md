@@ -39,4 +39,15 @@ config.add_search_field('abstract') do |field|
   }
 end
 ```
+### Viewing and editing
+Finally we need to make the new field usable in Sufia. First copyt `config/locales/sufia.en.yml` from the Sufia gem to `config/locales` in your app director. In `en: sufia: field_label:` add `abstract:         "Abstract"`. Optionally you can add help and accessibility information.
 
+Sufia knows what fields to display by looking for files in `app/views/records/show_fields` directory. Additionally, the templates need to be named based on attribute you're adding. In this case we create a file called `_abstract.html.erb` that contains:
+```
+<% Array(record.abstract).each do |abst| %>
+  <span itemprop="abstract">
+  <%= iconify_auto_link(abst) %>
+  </span>
+  <br />
+<% end %>
+```
