@@ -1,5 +1,5 @@
 ### Overview
-Sufia comes equipped with a good number of fields. However sometimes we need even more. We're gonna extend the `GenericFileRdfDatastream` to add `Abstract` (http://purl.org/dc/terms/abstract) field for display and editing. For some tests see [this commit](https://github.com/galterlibrary/digital-repository/commit/fc190a62547562a56efd93535c0c193629512b51).
+Sufia comes equipped with a good number of fields. However sometimes we need even more. We're gonna extend the `GenericFileRdfDatastream` to add the [abstract](http://purl.org/dc/terms/abstract) field for display and editing. For some tests see [this commit](https://github.com/galterlibrary/digital-repository/commit/fc190a62547562a56efd93535c0c193629512b51).
 
 ### Getting abstract into the GenericFile object
 First we need to get `abstract` into the `descMetadata` datastream. First create a directory to hold your datastreams `app/models/datastreams`.  Next add a file called `dublin_core_datastream.rb` containing:
