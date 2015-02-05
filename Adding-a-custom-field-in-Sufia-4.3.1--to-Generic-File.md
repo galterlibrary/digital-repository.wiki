@@ -61,10 +61,10 @@ end
 This will append `:abstract` to other default fields. It is also where you can control the order in which the fields are displayed.
 
 Now if you go to any view or edit a record, the abstract field should show up.  If you try to save a value in the abstract field however, it won't work. This is due to mass-assignment of attributes protection in sufia and you have to edit `app/models/generic_file.rb` again:
-```
-  attr_accessible :resource_type, :title, :creator, :contributor, :description,
-    :tag, :rights, :publisher, :date_created, :subject, :language, :identifier,
-    :based_near, :related_url, :abstract
+```ruby
+attr_accessible :resource_type, :title, :creator, :contributor, :description,
+  :tag, :rights, :publisher, :date_created, :subject, :language, :identifier,
+  :based_near, :related_url, :abstract
 ```
 We need to list all attributes we want to be able to mass-assign, including the default once that come with Sufia.
 
