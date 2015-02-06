@@ -1,8 +1,8 @@
 ### Overview
-Sufia comes equipped with a good number of fields. However sometimes we need even more. We're gonna try to add the [abstract](http://purl.org/dc/terms/abstract) term for displaying and editing in our sufia app. For some tests see [this commit](https://github.com/galterlibrary/digital-repository/commit/fc190a62547562a56efd93535c0c193629512b51).
+Sufia comes equipped with a good number of fields. However sometimes we need even more. We're gonna try to add the [abstract](http://purl.org/dc/terms/abstract) term for displaying and editing in our Sufia app. For some tests see [this commit](https://github.com/galterlibrary/digital-repository/commit/fc190a62547562a56efd93535c0c193629512b51).
 
 ### Getting abstract into the GenericFile object
-First we need to get `abstract` into the `descMetadata` datastream. First create a directory to hold your datastreams `app/models/datastreams`.  Next add a file called `dublin_core_datastream.rb` containing:
+We need to get the term into the a datastream, `descMetadata` will be our target. First create a directory to hold your datastreams `app/models/datastreams`.  Next add a file called `dublin_core_datastream.rb` containing:
 ```ruby
 class DublinCoreDatastream < GenericFileRdfDatastream
   property :abstract, predicate: RDF::DC.abstract do |index|
@@ -20,7 +20,7 @@ Now we need to tell `GenericFile` to use the new datastream. Add the following l
 has_metadata 'descMetadata', type: DublinCoreDatastream
 has_attributes :abstract, datastream: 'descMetadata', multiple: true
 ```
-Now we should have access to `abstract` attribute. To verify run `GenericFile.new.abstract` in rails console. It should once again return an empty array.
+Now we should have access to the `abstract` attribute. To verify run `GenericFile.new.abstract` in rails console. It should once again return an empty array.
 
 ### Making it searchable with Blacklight
 Edit edit `app/controllers/catalog_controller.rb` and in `configure_blacklight do |config|` add:
@@ -66,6 +66,8 @@ attr_accessible :resource_type, :title, :creator, :contributor, :description,
   :tag, :rights, :publisher, :date_created, :subject, :language, :identifier,
   :based_near, :related_url, :abstract
 ```
-We need to list all attributes we want to be able to mass-assign, including the default once that come with Sufia.
+We need to list all the attributes we want to be able to mass-assign, including the default ones that come with Sufia.
 
 Enjoy.
+
+_Note:_ If you're going to run scripts against Sufia from outside of `Rails.root` you might need to `require` the `dublin_core_datastream.rb`.
