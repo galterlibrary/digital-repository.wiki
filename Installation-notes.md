@@ -26,11 +26,14 @@ https://trac.ffmpeg.org/wiki/CompilationGuide/Centos
 For AAC support needs to be compiled from source
 
 ### ImageMagic
-To get jp2 support see below and follow http://www.imagemagick.org/script/install-source.php#unix
-Pull build dependencies `sudo yum install ImageMagick-devel`
+To get jp2 support see below and follow http://www.imagemagick.org/script/install-source.php#unix and http://www.imagemagick.org/script/advanced-unix-installation.php
+Pull build dependencies with `sudo yum install ImageMagick-devel`
 ```
 sudo yum install openjpeg2-devel
-./configure --prefix=/home/phb010/local --with-gslib --with-jp2 --with-perl --enable-shared --with-module
+./configure --prefix=/home/deploy/local --with-gslib --with-jp2 --with-perl --enable-shared --with-module
 make -j2
-
+sudo make install
+sudo ldconfig /home/deploy/local/lib/
+ln -sf /home/deploy/local/bin/* /home/deploy/bin/
+hash -r
 ```
