@@ -19,13 +19,18 @@ Add to `jetty.xml`:
 https://github.com/projecthydra/sufia/issues/904
 
 ### File Characterization
+Make sure to prepend ot the `deploy` user's `PATH` to `/home/deploy/bin`.
+
 #### ffmpeg
 https://trac.ffmpeg.org/wiki/CompilationGuide/Centos
 For AAC support needs to be compiled from source
 
 ### ImageMagic
 To get jp2 support see below and follow http://www.imagemagick.org/script/install-source.php#unix
+Pull build dependencies `sudo yum install ImageMagick-devel`
 ```
 sudo yum install openjpeg2-devel
-./configure --prefix=/usr --with-modules --with-perl=/usr/bin/perl --with-jp2 --enable-shared --disable-static --without-magick-plus-pus
+./configure --prefix=/home/phb010/local --with-gslib --with-jp2 --with-perl --enable-shared --with-module
+make -j2
+
 ```
