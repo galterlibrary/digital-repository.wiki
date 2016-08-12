@@ -37,3 +37,10 @@ sudo ldconfig /home/deploy/local/lib/
 ln -sf /home/deploy/local/bin/* /home/deploy/bin/
 hash -r
 ```
+
+### Libreoffice
+Install:
+```
+libreoffice-headless
+libreoffice
+```
